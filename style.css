@@ -1,0 +1,462 @@
+:root {
+  --purple: #4b0f2a;
+  --gold: #c6a76a;
+  --dark: #2a0717;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #f5f5f5;
+  line-height: 1.6;
+  
+  /* ADIÇÃO DO BACKGROUND PEDIDO */
+  background-color: var(--purple);
+  background-image: url("background.png");
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: repeat;
+  background-size: 500px; /* Ajuste o tamanho conforme necessário */
+}
+
+/* HEADER */
+/* HEADER */
+.header {
+  background: var(--purple);
+  height: 120px; /* Aumentamos a altura da faixa para acomodar a logo maior */
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Isso centraliza a logo horizontalmente */
+  padding: 0; 
+  border-bottom: 1px solid rgba(198,167,106,0.2);
+}
+
+.logo {
+  width: 280px; /* Aumentamos de 160px para 280px para dar mais destaque */
+  height: auto;
+  display: block;
+}
+
+.hero {
+  position: relative;
+  min-height: 80vh;
+  background-image: url("banner-brenda.png"); /* confirme o nome */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* BOTÃO */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--purple);
+}
+
+/* SEÇÕES */
+section {
+  padding: 100px 8%;
+  /* Garante transparência para ver o background do body */
+  background: transparent; 
+}
+
+.about ul {
+  list-style: none;
+  max-width: 600px;
+}
+
+.about li {
+  margin-bottom: 16px;
+}
+
+/* AJUSTES FINAIS EXPERIÊNCIAS */
+.experiences-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* Texto maior que a imagem */
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.experience-card {
+  background: rgba(42, 7, 23, 0.4) !important;
+  border: 1px solid var(--gold) !important; /* Contorno dourado igual ao 'Sobre' */
+  padding: 30px !important;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.experience-card:hover {
+  background: rgba(198, 167, 106, 0.1) !important;
+  transform: translateX(10px);
+}
+
+.experiences-image img {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Ajuste Responsivo */
+@media (max-width: 768px) {
+  .experiences-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .experiences-image {
+    order: -1; /* Imagem aparece antes do texto no celular */
+  }
+}
+
+/* QUADRADOS COM CONTORNO DOURADO */
+.experience-card {
+  background: rgba(42, 7, 23, 0.5) !important;
+  padding: 30px !important;
+  border: 1px solid var(--gold) !important; /* Borda dourada igual ao 'Sobre' */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.experience-card:hover {
+  background: rgba(198, 167, 106, 0.1) !important;
+  transform: translateX(10px); /* Efeito lateral ao invés de subir */
+}
+
+.experience-card h3 {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+
+.experience-card p {
+  color: #f5f5f5;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* Estilização da imagem mulher-1 */
+.experiences-image {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.experiences-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.9);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .experiences-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .experiences-image {
+    order: -1; /* Imagem vai para cima no celular */
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+/* CTA */
+.cta {
+  text-align: center;
+  background: linear-gradient(
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.7)
+  );
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: var(--gold);
+  color: var(--purple);
+  padding: 14px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .logo {
+    width: 130px;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+}
+.hero-btn {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.hero-btn:hover {
+  background: var(--gold);
+  color: var(--purple);
+}
+
+.hero-btn {
+  position: absolute;
+  bottom: 40px;              /* distância do rodapé do banner */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  padding: 16px 42px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+/* SOBRE */
+.about {
+  /* Removi a cor fixa para permitir que o background global apareça */
+  background: transparent !important; 
+  padding: 80px 8% !important;
+}
+
+.about-wrapper {
+  display: grid;
+  /* Diminui a imagem (0.8) e aumenta a área de texto (1.2) */
+  grid-template-columns: 0.8fr 1.2fr; 
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-image {
+  width: 100%;
+  border-radius: 8px; /* Leve arredondamento para suavizar */
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3); /* Sombra para profundidade */
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.9); /* Estética mais sóbria */
+}
+
+.about-info {
+  width: 100%;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px; /* Espaço entre os quadrados dourados */
+}
+
+.info-card {
+  background: rgba(42, 7, 23, 0.5); /* Vinho levemente mais escuro que o fundo */
+  padding: 40px 25px;
+  text-align: center;
+  /* CONTORNO DOURADO SOLICITADO */
+  border: 1px solid var(--gold); 
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  background: rgba(198, 167, 106, 0.1); /* Brilho dourado ao passar o mouse */
+  transform: translateY(-5px);
+}
+
+.info-card .icon {
+  font-size: 22px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.info-card h3 {
+  color: var(--gold); /* Títulos em dourado */
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.info-card p {
+  color: #f5f5f5; /* Texto claro para leitura no fundo vinho */
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .about-wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .about-image {
+    max-width: 400px; /* Garante que a imagem não fique gigante no mobile */
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-grid {
+    grid-template-columns: 1fr; /* Um card por linha no celular */
+  }
+}
+  .info-grid {
+    grid-template-columns: 1fr; /* Grid vira uma lista vertical */
+  }
+
+  .info-card {
+    padding: 40px 20px;
+  }
+
+/* MODAL GALERIA */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 520px;
+  width: 90%;
+}
+
+.modal-image {
+  display: none;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.modal-image.active {
+  display: block;
+}
+
+.modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  font-size: 32px;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.modal-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.modal-controls button {
+  background: none;
+  border: none;
+  font-size: 42px;
+  color: var(--gold);
+  cursor: pointer;
+  padding: 0 14px;
+}
+/* FOOTER */
+.footer {
+  background: #1a040d;
+  padding: 60px 8% 30px;
+  border-top: 1px solid rgba(198,167,106,0.25);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+.footer-brand img {
+  width: 150px;
+  margin-bottom: 18px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  max-width: 360px;
+}
+
+.footer-info p {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: rgba(255,255,255,0.8);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(198,167,106,0.15);
+  padding-top: 20px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+
+.footer-bottom .dev span {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
